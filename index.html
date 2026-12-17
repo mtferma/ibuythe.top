@@ -9,6 +9,8 @@
 <meta property="og:url" content="https://ibuythe.top/">
 <meta property="og:title" content="Разбор финала Pump or Dump">
 <meta property="og:description" content="Итоги 353 решений, сколько в местах удачи, где в данных сигнал и карточки решений, проверенные по коду.">
+<link rel="alternate" hreflang="ru" href="https://ibuythe.top/">
+<link rel="alternate" hreflang="en" href="https://ibuythe.top/en/">
 <meta name="theme-color" content="#0b0e1a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0e1a'/%3E%3Crect x='5' y='6' width='6' height='13' fill='%238fa6ff'/%3E%3Crect x='13' y='10' width='6' height='9' fill='%2336c97d'/%3E%3Crect x='21' y='19' width='6' height='8' fill='%23ff6b6b'/%3E%3C/svg%3E">
 <meta name="claude:search" content="Разбор финала Kaggle-соревнования о мемкоинах: 353 решения, 14 дней торговли, итоги, устойчивость мест, базовые стратегии, совпадение выбора участников, признаки решений, общий код и проверенные карточки решений с цитатами из кода. Тёмная шапка с графиком итогов всех участников, дальше белые разделы: вывод в заголовке, крупные ключевые цифры, текст слева и график справа. Похоже на пост-мортем соревнования или аналитический отчёт.">
@@ -35,6 +37,7 @@ a{color:var(--co)}
 .top nav b{flex:none;font:600 16px/1 "Space Grotesk",sans-serif;padding:12px 14px 12px 0}
 .top nav a{flex:none;color:var(--ink);text-decoration:none;padding:9px 12px;border-radius:6px;font-size:14px;opacity:.8}
 .top nav a:hover,.top nav a:focus-visible{background:rgba(255,255,255,.1);opacity:1;outline:none}
+.top nav a.lang{margin-left:auto;border:1px solid var(--line);font-weight:600;opacity:1}
 .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 56px;align-items:end}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
 .lede{font-size:18px;max-width:58ch;margin:16px 0 0;color:var(--mute)}
@@ -124,7 +127,7 @@ footer p{font-size:15px;color:var(--mute)}
 </head>
 <body>
 <div class="top dark">
-<nav class="scroll" aria-label="Разделы"><b>Pump or Dump · финал</b><a href="#rules">Правила</a><a href="#stab">Удача</a><a href="#market">Рынок</a><a href="#styles">Стратегии</a><a href="#crowd">Выбор участников</a><a href="#traits">Признаки</a><a href="#code">Код</a><a href="#features">Фичи</a><a href="#cards">Решения</a><a href="#method">Проверка</a></nav>
+<nav class="scroll" aria-label="Разделы"><b>Pump or Dump · финал</b><a href="#rules">Правила</a><a href="#stab">Удача</a><a href="#market">Рынок</a><a href="#styles">Стратегии</a><a href="#crowd">Выбор участников</a><a href="#traits">Признаки</a><a href="#code">Код</a><a href="#features">Фичи</a><a href="#cards">Решения</a><a href="#method">Проверка</a><a href="en/" lang="en" hreflang="en" class="lang">EN</a></nav>
 <section class="band" id="top" style="padding-top:clamp(24px,3.5vw,40px);padding-bottom:clamp(24px,3vw,40px)"><div class="in">
 <div class="hero">
 <div>
@@ -471,7 +474,7 @@ function draw(D) {
   const q = D.quotes, qall = Object.values(q).reduce((a, b) => a + b, 0), found = q.ok + (q.decoded || 0) + (q.moved || 0);
   $('steps').innerHTML = [
     ['Итоги пересчитаны заново', `Для каждой пары «участник × день» (${nf(o.day_results)}) результат пересчитан из submission.csv и исходов токенов и сверен с официальной таблицей; совпали все. ${o.failed_day_results} прогонов упали, за такие дни в официальной таблице стоит 0.`],
-    ['Код разобран языковыми моделями', `Ноутбуки читали Claude, Codex и Gemini. Codex и Gemini разбирали код по одной инструкции и возвращали ответ в строгом формате, Claude сверял их разбор с кодом. Разобрано ${D.covered} решений; ещё 9 — точные копии, им достаётся разбор оригинала.`],
+    ['Код разобран языковыми моделями', `Ноутбуки читали Claude, Codex и Gemini: все три разбирали код по одной инструкции и возвращали ответ в строгом формате, а Claude и Codex выборочно сверяли разбор с кодом. Разобрано ${D.covered} решений; ещё 9 — точные копии, им достаётся разбор оригинала.`],
     ['У каждого утверждения есть цитата', `Скрипт ищет каждую цитату в коде ноутбука. Из ${nf(qall)} цитат найдено ${nf(found)}, не найдено ${q.missing}; ещё ${qall - found - q.missing} отброшены как комментарии, импорты или слишком короткие. Утверждение без найденной цитаты удаляется.`],
     ['Цитата должна подтверждать утверждение', `В цитате для фичи должно быть её имя, в цитате для модели — её создание или обучение. Импорты и комментарии не считаются. Если модель процитировала параметры, а не вызов, скрипт сам ищет строку, где эта модель создаётся или обучается (${D.auto_models} случаев).`],
     ['Заявленное сверено с поведением', 'tp, описанный в коде, сверен с тем, что решение реально покупало в декабре. Расхождения отмечены на карточках.'],
