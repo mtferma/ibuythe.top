@@ -488,7 +488,7 @@ function card(c) {
   const ev = e => (e || []).map(x => `<pre>${esc(x.q)}</pre>`).join('');
   const fams = [...new Set(c.feats.map(f => f.f))];
   const link = c.dir ? `<a href="${esc(REPO + c.dir + '/notebook.ipynb')}">ноутбук</a>` : '';
-  return `<article class="card"><header><b>${c.pl}. ${esc(c.who)}</b><span class="${sg(c.t)}">${f1(c.t)}</span>${link}${c.copy ? `<span class="note">код совпадает с ${esc(c.copy)}</span>` : ''}</header>
+  return `<article class="card"><header><b>${c.pl}. ${esc(c.who)}</b><span class="${sg(c.t)}">${f1(c.t)}</span>${link}${c.copy ? `<span class="note">код совпадает с ${esc(c.copy)}</span>` : ''}${c.fixed ? '<span class="note">уточнено после сверки с кодом</span>' : ''}</header>
 <p style="margin:10px 0 0">${esc(c.sum)}</p>
 <dl>${c.target ? `<dt>Цель</dt><dd>${esc(c.target.d)}</dd>` : ''}${c.models.length ? `<dt>Модели</dt><dd>${c.models.map(m => `<b>${esc(m.f)}</b>: ${esc(m.d)}`).join('<br>')}</dd>` : ''}${c.rule ? `<dt>Правило tp</dt><dd>${esc(c.rule.d)}${c.rule.tps && c.rule.tps.length ? ` <span class="note">tp: ${c.rule.tps.map(esc).join(', ')}</span>` : ''}</dd>` : ''}${c.val ? `<dt>Валидация</dt><dd>${esc(c.val.d)}</dd>` : ''}${fams.length ? `<dt>Фичи</dt><dd><div class="chips">${fams.map(f => `<span>${esc(FAM[f] || f)}</span>`).join('')}</div></dd>` : ''}</dl>
 ${c.flags.map(f => `<div class="flag">Расхождение с поведением: ${esc(f)}</div>`).join('')}
