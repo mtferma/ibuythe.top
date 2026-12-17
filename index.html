@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Разбор финала Pump or Dump</title>
+<meta name="description" content="Разбор финала Kaggle-соревнования Pump or Dump: итоги 353 решений, сколько в местах удачи, где в данных сигнал и карточки решений, проверенные по коду.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ibuythe.top/">
+<meta property="og:title" content="Разбор финала Pump or Dump">
+<meta property="og:description" content="Итоги 353 решений, сколько в местах удачи, где в данных сигнал и карточки решений, проверенные по коду.">
+<meta name="theme-color" content="#0b0e1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0e1a'/%3E%3Crect x='5' y='6' width='6' height='13' fill='%238fa6ff'/%3E%3Crect x='13' y='10' width='6' height='9' fill='%2336c97d'/%3E%3Crect x='21' y='19' width='6' height='8' fill='%23ff6b6b'/%3E%3C/svg%3E">
+<meta name="claude:search" content="Разбор финала Kaggle-соревнования о мемкоинах: 353 решения, 14 дней торговли, итоги, устойчивость мест, базовые стратегии, совпадение выбора участников, признаки решений, общий код и проверенные карточки решений с цитатами из кода. Тёмная шапка с графиком итогов всех участников, дальше белые разделы: вывод в заголовке, крупные ключевые цифры, текст слева и график справа. Похоже на пост-мортем соревнования или аналитический отчёт.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#0b0d12;--mute:#5a6072;--zone:#eef2ff;--line:#d9def0;--co:#1240e0;--up:#0a8a4a;--dn:#d1242f;--dnz:#fde3e4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,4.8vw,56px);max-width:16ch}
+h2{font-size:clamp(28px,3.2vw,38px);max-width:22ch;margin-bottom:16px}
+h3{font-size:18px;line-height:1.25;margin:26px 0 10px}
+p{max-width:62ch;margin:0 0 14px}
+a{color:var(--co)}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.zone{background:var(--zone)}
+.dark{--ink:#f2f4fa;--mute:#a9b2c6;--line:rgba(255,255,255,.15);--zone:rgba(255,255,255,.07);--up:#36c97d;--dn:#ff6b6b;--co:#8fa6ff;background:#0b0e1a;color:var(--ink)}
+.dark a{color:#c9d4ff}
+.top nav{display:flex;gap:4px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}
+.top nav b{flex:none;font:600 16px/1 "Space Grotesk",sans-serif;padding:12px 14px 12px 0}
+.top nav a{flex:none;color:var(--ink);text-decoration:none;padding:9px 12px;border-radius:6px;font-size:14px;opacity:.8}
+.top nav a:hover,.top nav a:focus-visible{background:rgba(255,255,255,.1);opacity:1;outline:none}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 56px;align-items:end}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lede{font-size:18px;max-width:58ch;margin:16px 0 0;color:var(--mute)}
+.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px 28px;margin:22px 0 4px}
+.hero .kf{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.kf div{border-top:2px solid var(--ink);padding-top:8px}
+.kf b{display:block;font:600 clamp(28px,3vw,36px)/1.1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kf span{display:block;font-size:14px;color:var(--mute);line-height:1.35;margin-top:4px}
+.kf .main{border-color:var(--co)}
+.kf .main b{color:var(--co)}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.kf b.up{color:var(--up)}.kf b.dn{color:var(--dn)}
+svg{display:block;width:100%;overflow:visible}
+svg text{font:12px Inter,sans-serif;fill:var(--mute)}
+.note{font-size:14px;color:var(--mute);max-width:80ch;line-height:1.5}
+.sec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 56px;align-items:start}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr)}}
+.side{padding-top:6px}
+.side>h3:first-child{margin-top:0}
+.rows{display:grid;gap:5px;margin:10px 0}
+.row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 4.8em;gap:10px;align-items:center;font-size:14px}
+.row.w{grid-template-columns:minmax(0,10em) minmax(0,1fr) 7.5em}
+.row>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row>span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.trk{position:relative;height:16px;background:var(--zone)}
+.zone .trk{background:var(--bg)}
+.trk i{position:absolute;top:3px;height:10px;display:block}
+.trk em{position:absolute;top:0;width:3px;height:16px;background:var(--ink);display:block}
+.axis{position:relative;height:18px;font-size:12px;color:var(--mute)}
+.axis span{position:absolute;transform:translateX(-50%)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin:6px 0}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:22px 0 16px}
+.pay div{background:var(--bg);border:1px solid var(--line);padding:16px 18px}
+.pay b{display:block;font:600 34px/1.1 "Space Grotesk",sans-serif;margin-bottom:6px}
+.pay span{font-size:15px;display:block}
+.pay small{display:block;color:var(--mute);font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}
+.grid3{display:grid;grid-template-columns:7em repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);font-size:14px}
+.grid3>div{background:var(--bg);padding:10px}
+.grid3 b{font:600 24px "Space Grotesk",sans-serif;display:block}
+.grid3 .h{background:var(--zone);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+details.more{margin:16px 0 0;max-width:70ch;font-size:15px}
+details.more>summary{cursor:pointer;color:var(--co);font-size:15px;min-height:36px;display:flex;align-items:center}
+details.more ul{padding-left:1.2em;margin:6px 0}
+details.more li{margin:6px 0}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:22px 48px;padding:0;margin:24px 0 0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2em minmax(0,1fr);gap:10px;font-size:15px}
+.steps li::before{content:counter(s);font:600 24px/1.1 "Space Grotesk",sans-serif;color:var(--co)}
+.steps b{display:block;font-size:16px;margin-bottom:2px}
+input[type=search]{font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;width:min(100%,420px);min-height:44px}
+input:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+button{font:500 15px Inter,sans-serif;min-height:44px;padding:8px 16px;border-radius:6px;border:1px solid var(--co);background:var(--bg);color:var(--co);cursor:pointer}
+.cards{display:grid;gap:16px;margin-top:16px}
+.card{border:1px solid var(--line);background:var(--bg);padding:16px 18px}
+.card header{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.card header b{font:600 20px "Space Grotesk",sans-serif}
+.card p{max-width:80ch;font-size:16px}
+.card dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:6px 14px;margin:12px 0 0;font-size:15px}
+.card dt{color:var(--mute)}
+.card dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chips span{font-size:13px;padding:3px 8px;background:var(--zone);border-radius:4px}
+.flag{border-left:3px solid var(--dn);padding:6px 10px;background:var(--dnz);font-size:14px;margin-top:10px}
+.card details{margin-top:10px}
+.card summary{cursor:pointer;color:var(--co);font-size:14px;min-height:28px}
+pre{background:var(--zone);padding:8px 10px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 10px;overflow-x:auto}
+.status{display:inline-flex;align-items:center;gap:10px;margin:18px 0 0;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--ink);max-width:none}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--co);flex:none}
+.row.lab{grid-template-columns:minmax(0,14em) minmax(0,1fr) 3.8em}
+.row.lab>span:first-child{white-space:normal;line-height:1.25}
+.row.lab.hl>span:first-child{font-weight:600}
+.trk .ref{position:absolute;top:-3px;width:0;height:22px;border-left:1.5px dashed var(--ink);display:block;background:none}
+.trk .ci{position:absolute;height:2px;display:block}
+.trk .pt{position:absolute;width:6px;height:6px;border-radius:50%;margin-left:-3px;display:block}
+.fam{border-top:1px solid var(--line);padding:10px 0}
+.fam summary{font-size:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,40%) 5.5em;gap:12px;align-items:center;cursor:pointer}
+.ex{font-size:14px;margin:8px 0 0 0;max-width:90ch}
+footer p{font-size:15px;color:var(--mute)}
+@media(max-width:600px){.row.lab{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.4em;font-size:13px}body{font-size:16px}.lede{font-size:17px}.row,.row.w{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.5em;font-size:13px}.grid3{grid-template-columns:5.5em repeat(3,minmax(0,1fr));font-size:13px}.grid3 b{font-size:20px}.card dl{grid-template-columns:minmax(0,1fr)}.card dt{margin-top:6px}.fam summary{grid-template-columns:minmax(0,1fr) 30% 4.5em}}
+@media(prefers-reduced-motion:no-preference){.card{transition:border-color .2s}.card:hover{border-color:var(--co)}}
+</style>
+</head>
+<body>
+<div class="top dark">
+<nav class="scroll" aria-label="Разделы"><b>Pump or Dump · финал</b><a href="#rules">Правила</a><a href="#stab">Удача</a><a href="#market">Рынок</a><a href="#styles">Стратегии</a><a href="#crowd">Выбор участников</a><a href="#traits">Признаки</a><a href="#code">Код</a><a href="#features">Фичи</a><a href="#cards">Решения</a><a href="#method">Проверка</a></nav>
+<section class="band" id="top" style="padding-top:clamp(24px,3.5vw,40px);padding-bottom:clamp(24px,3vw,40px)"><div class="in">
+<div class="hero">
+<div>
+<h1 id="h1">Из 353 решений финал в плюсе закончили 121</h1>
+<p class="lede">Разбор финала Kaggle-соревнования Pump or Dump, 1–14 декабря 2026. Мы пересчитали итоги всех ноутбуков, оценили, сколько в местах удачи, и разобрали код решений. Каждое утверждение о коде подтверждено цитатой.</p>
+<p class="status">Работа идёт: решения ещё проверяются и отсматриваются, многое добавим позже.</p>
+</div>
+<div class="kf" id="figs"></div>
+</div>
+<figure style="margin:22px 0 0"><svg id="sky" height="300" role="img" aria-label="Итог каждого из 353 участников, по местам"></svg>
+<div class="legend"><span><i style="background:var(--co)"></i>в плюсе почти при любом наборе дней</span><span><i style="background:var(--up)"></i>в плюсе</span><span><i style="background:var(--dn)"></i>в минусе</span></div>
+<figcaption class="note">Итог каждого участника, слева направо по местам. У первых тридцати тонкой линией показан разброс итога при другом наборе дней. Итоги ниже −40 обрезаны.</figcaption></figure>
+</div></section>
+</div>
+
+<section class="band zone" id="rules"><div class="in">
+<h2>Как считается результат</h2>
+<p>По каждому токену участник выбирает одно число — <b>tp</b> (take-profit). Это множитель цены, при котором позиция продаётся: tp 4 значит «продать, когда цена вырастет в 4 раза», tp 0 — «не покупать». Ставка на токен — 1, издержки — 0.3. Три примера при tp 4:</p>
+<div class="pay">
+<div><b class="up">+2.7</b><span>Цена дошла до 4x, позиция продана по tp.</span><small>4 − 1.3 = +2.7</small></div>
+<div><b class="up">+0.2</b><span>До 4x цена не дошла, к концу окна была 1.5x. Продано по последней цене.</span><small>1.5 − 1.3 = +0.2</small></div>
+<div><b class="dn">−1.0</b><span>К концу окна цена упала до 0.2x. Убыток не больше ставки.</span><small>0.2 − 1.3 = −1.1 → −1</small></div>
+</div>
+<p class="note">Решение принимается через 60 секунд после миграции токена на PumpSwap. Допустимые tp — 0 и от 3 до 100. Итог финала — сумма по всем купленным токенам за 14 дней.</p>
+<p class="note">Дальше базовые расчёты сделаны при tp 4. Это типичный уровень финала: 62% всех 14 672 покупок сделаны с tp от 3 до 5, медианный tp — 5, чаще всего ставили 3, 4 и 5. Выводы при tp 3 и 5 те же; где есть разница, она указана в «Подробностях».</p>
+</div></section>
+
+<section class="band" id="stab"><div class="in sec">
+<div>
+<h2>Места в топе сильно зависят от набора дней</h2>
+<p>Четырнадцать дней — короткий финал. Мы 5000 раз пересобрали его из тех же дней в случайном составе и посмотрели, какие места занимает каждый участник.</p>
+<div class="kf" id="kf-stab"></div>
+<h3>Сколько дала одна лучшая покупка</h3>
+<div class="rows" id="besttok"></div>
+<p class="note">Полная полоса — итог, светлая часть — вклад самой прибыльной покупки участника.</p>
+<details class="more"><summary>Как считали</summary><div id="stabmore"></div></details>
+</div>
+<div class="side">
+<h3>Диапазон мест у топ-30</h3>
+<div class="rows" id="ranks"></div>
+<p class="note">Синяя линия — места от 5-го до 95-го процентиля, чёрная засечка — официальное место. Шкала логарифмическая.</p>
+</div>
+</div></section>
+
+<section class="band zone" id="market"><div class="in sec">
+<div>
+<h2>Купить все токены — убыток каждый день</h2>
+<p id="mkt"></p>
+<div class="kf" id="kf-mkt"></div>
+<details class="more"><summary>Подробности</summary><div id="mktmore"></div></details>
+</div>
+<div class="side">
+<h3>По дням финала</h3>
+<div class="legend"><span><i style="background:var(--dn)"></i>купить всё с tp 4</span><span><i style="background:var(--up)"></i>лучший tp задним числом</span></div>
+<div class="rows" id="days"></div>
+<p class="note">Справа — доля участников, закончивших день в плюсе.</p>
+</div>
+</div></section>
+
+<section class="band" id="styles"><div class="in">
+<div class="sec">
+<div>
+<h2>Тип стратегии почти не влияет на итог</h2>
+<p>Мы разбили участников по медианному tp и по доле токенов, которые они покупали. Медианный итог отрицательный во всех группах, а в топ-30 попали решения почти из каждой.</p>
+</div>
+<div class="scroll side"><div class="grid3" id="grid"></div></div>
+</div>
+<h3>Карта стратегий</h3>
+<svg id="scat" height="360" role="img" aria-label="Доля покупок против медианного tp, цвет — знак итога"></svg>
+<p class="note">Каждая точка — участник. По горизонтали — доля купленных токенов, по вертикали — медианный tp, обе оси логарифмические. Зелёный — итог в плюсе, красный — в минусе, размер — величина итога.</p>
+</div></section>
+
+<section class="band zone" id="crowd"><div class="in sec">
+<div>
+<h2>В плюсе только токены, которые купили 20–99 участников</h2>
+<p id="crowdtxt"></p>
+<div class="kf" id="kf-crowd"></div>
+<details class="more"><summary>Подробности</summary><div id="crowdmore"></div></details>
+</div>
+<div class="side">
+<h3>Средний результат токена при tp 4</h3>
+<div class="rows" id="buckets"></div>
+<p class="note">Слева — сколько участников купили токен и сколько таких токенов было в финале.</p>
+</div>
+</div></section>
+
+<section class="band" id="traits"><div class="in">
+<div class="sec">
+<div>
+<h2>Явного признака успешного решения нет</h2>
+<p id="trttxt"></p>
+</div>
+<div class="kf side" id="kf-trt"></div>
+</div>
+<div class="scroll" style="margin-top:18px"><table id="trt"><thead><tr><th>Признак решения</th><th class="n">Решений</th><th class="n">Медианный итог: с / без</th><th style="min-width:200px">Вероятность превосходства</th><th class="n">q</th></tr></thead><tbody></tbody></table></div>
+<details class="more"><summary>Как считали</summary><div id="trtmore"></div></details>
+</div></section>
+
+<section class="band zone" id="code"><div class="in">
+<div class="sec">
+<div>
+<h2>Три четверти решений написаны своим кодом</h2>
+<p id="codetxt"></p>
+<div class="kf" id="kf-code"></div>
+</div>
+<div class="side">
+<h3>Почти одинаковый код — разные итоги</h3>
+<div id="clus"></div>
+<p class="note">Каждая строка — группа решений, у которых совпадает больше половины кода. Точка — итог одного решения.</p>
+</div>
+</div>
+<h3>С каким публичным ноутбуком совпадает код</h3>
+<div class="scroll"><table id="par"><thead><tr><th>Публичный ноутбук</th><th class="n">Решений</th><th class="n">Медиана</th><th class="n">В плюсе</th><th class="n">Лучшее место</th></tr></thead><tbody></tbody></table></div>
+<details class="more"><summary>Как считали</summary><p>Код каждого ноутбука разбит на последовательности по 8 токенов. Доля совпадения — какая часть этих последовательностей встречается в одном из девяти публичных ноутбуков. Решение отнесено к публичному ноутбуку, если совпадает не меньше 35%. Группы — решения, у которых между собой совпадает больше половины кода (мера Жаккара ≥ 0.5). Совпадение кода не означает копирования: многие начинали с примеров организаторов и потом сильно их меняли.</p></details>
+</div></section>
+
+<section class="band" id="features"><div class="in">
+<div class="sec">
+<div>
+<h2>Почти весь сигнал — в истории кошельков</h2>
+<p id="labtxt"></p>
+<p id="labwhat"></p>
+<div class="kf" id="kf-lab"></div>
+<details class="more"><summary>Как мерили</summary><div id="labmore"></div></details>
+</div>
+<div class="side">
+<h3>Модель только на одном семействе</h3>
+<div class="legend"><span><i style="background:var(--co)"></i>средний AUC за периоды A–C</span><span><i style="background:none;border-left:1.5px dashed var(--ink);width:0;height:12px"></i>все фичи вместе</span></div>
+<div class="rows" id="labonly"></div>
+<p class="note">Точки — периоды A, B и C по отдельности. 0.5 — модель угадывает не лучше монетки.</p>
+<h3>Модель без одного семейства</h3>
+<div class="rows" id="labminus"></div>
+<p class="note">Насколько падает AUC, если убрать семейство. Три отрезка — 90% интервалы в периодах A, B и C; синие лежат целиком ниже нуля.</p>
+</div>
+</div>
+<h3 style="margin-top:40px">Какие данные использовали участники</h3>
+<div class="sec">
+<p id="famtxt"></p>
+<div class="kf side" id="kf-fam" style="margin-top:0"></div>
+</div>
+<div id="fams" style="margin-top:12px"></div>
+</div></section>
+
+<section class="band zone" id="cards"><div class="in">
+<h2>Решения, разобранные по коду</h2>
+<p id="cardtxt"></p>
+<label for="q" class="note" style="display:block;margin-bottom:6px">Поиск по участнику, модели или фиче</label>
+<input type="search" id="q" placeholder="например, catboost или sniper">
+<div class="cards" id="cardlist"></div>
+<p><button id="more" type="button">Показать ещё</button></p>
+</div></section>
+
+<section class="band" id="method"><div class="in">
+<h2>Как проверяли</h2>
+<p>Цифры пересчитаны заново и сверены с официальной таблицей. Разбор кода сделан языковыми моделями, и каждое их утверждение проверено скриптом по коду ноутбука.</p>
+<ol class="steps" id="steps"></ol>
+</div></section>
+
+<footer class="band dark"><div class="in">
+<p>Данные — публичный репозиторий финала <a href="https://github.com/parrotexplore/kaggle-pump-or-dump-final">parrotexplore/kaggle-pump-or-dump-final</a>: ноутбуки, прогоны по дням и исходы токенов. Пересчёт, разбор и проверки сделаны нашими скриптами на Python. Декабрь 2026.</p>
+<p>Автор разбора — <a href="https://t.me/nickesaev">t.me/nickesaev</a>. Вопросы, правки и замечания — туда.</p>
+</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f1 = x => x == null ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(1);
+const f2 = x => x == null ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(2);
+const f0 = x => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.round(Math.abs(x)).toLocaleString('ru-RU');
+const pct = x => x == null ? '—' : Math.round(x * 100) + '%';
+const nf = x => Number(x).toLocaleString('ru-RU');
+const sg = x => x > 0 ? 'up' : x < 0 ? 'dn' : '';
+const li = a => '<ul>' + a.map(x => `<li>${x}</li>`).join('') + '</ul>';
+// items: [big, label, cls] — cls 'main' marks the key figure, 'up'/'dn' colours the number
+const kf = (id, items) => { $(id).innerHTML = items.map(([b, s, cls]) => `<div class="${cls === 'main' ? 'main' : ''}"><b class="${cls && cls !== 'main' ? cls : ''}">${esc(b)}</b><span>${esc(s)}</span></div>`).join(''); };
+const REPO = 'https://github.com/parrotexplore/kaggle-pump-or-dump-final/blob/main/';
+let cards = [], shown = 3, FAM = {};
+
+function draw(D) {
+  const o = D.ov, P = D.parts;
+  $('h1').textContent = `Из ${o.notebooks} решений финал в плюсе закончили ${o.positive}`;
+  kf('figs', [[nf(o.tokens), 'токенов за 14 дней'], [nf(o.buys), 'покупок'], [f1(o.median_total), 'медианный итог', 'dn'], [f1(o.top_total), 'итог первого места', 'main']]);
+
+  const sky = $('sky');
+  const drawSky = () => {
+    const W0 = sky.clientWidth, W = W0 - 34, H = 300, top = 16, bot = 26, lo = -40, hi = 45;
+    const y = v => top + (hi - Math.max(lo, Math.min(hi, v))) / (hi - lo) * (H - top - bot);
+    const bw = W / P.length;
+    let s = '';
+    for (const v of [40, 20, 0, -20, -40]) s += `<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" ${v === 0 ? 'stroke-width="1.5" stroke="var(--mute)"' : ''}/><text x="${W0}" y="${y(v) + 4}" text-anchor="end">${v > 0 ? '+' + v : v === 0 ? '0' : '−' + -v}</text>`;
+    P.forEach((p, i) => {
+      const x = i * bw, sure = p.ci[0] > 0;
+      const col = sure ? 'var(--co)' : p.t > 0 ? 'var(--up)' : p.t < 0 ? 'var(--dn)' : 'var(--mute)';
+      if (i < 30) s += `<line x1="${x + bw / 2}" x2="${x + bw / 2}" y1="${y(p.ci[1])}" y2="${y(p.ci[0])}" stroke="${col}" stroke-opacity=".55"/>`;
+      s += `<rect x="${x}" width="${Math.max(bw - .6, .8)}" y="${Math.min(y(0), y(p.t))}" height="${Math.max(Math.abs(y(p.t) - y(0)), 1)}" fill="${col}"/>`;
+    });
+    const med = P.findIndex(p => p.t <= o.median_total);
+    s += `<text x="${bw * 31 + 6}" y="${y(P[0].t) + 4}" style="fill:var(--ink)">1. ${esc(P[0].who)} ${f1(P[0].t)}</text>`;
+    s += `<text x="${med * bw}" y="${y(-8)}" text-anchor="middle">медиана ${f1(o.median_total)}</text>`;
+    s += `<text x="${W}" y="${H - 4}" text-anchor="end">353-е место</text><text x="0" y="${H - 4}">1-е место</text>`;
+    sky.innerHTML = s;
+  };
+
+  // luck
+  const sure = P.filter(p => p.ci[0] > 0), half = P.slice(0, 12).filter(p => p.best >= p.t / 2);
+  kf('kf-stab', [[`${P[0].rk[0]}–${P[0].rk[2]}`, 'места, которые занимает 1-е место', 'main'], [`${P[1].rk[0]}–${P[1].rk[2]}`, 'места, которые занимает 2-е место'],
+    [String(sure.length), 'решений в плюсе почти при любом наборе дней']]);
+  const L = r => Math.log(r) / Math.log(353) * 100;
+  $('ranks').innerHTML = `<div class="row"><span></span><div class="axis">${[1, 3, 10, 30, 100, 300].map(r => `<span style="left:${L(r)}%">${r}</span>`).join('')}</div><span></span></div>` + P.slice(0, 30).map(p => `<div class="row"><span>${p.pl}. ${esc(p.who)}</span><div class="trk"><i style="left:${L(p.rk[0])}%;width:${Math.max(L(p.rk[2]) - L(p.rk[0]), .8)}%;background:var(--co);height:4px;top:6px"></i><em style="left:calc(${L(p.pl)}% - 1px)"></em></div><span>${p.rk[0]}–${p.rk[2]}</span></div>`).join('');
+  $('besttok').innerHTML = P.slice(0, 12).map(p => {
+    const w = p.t / P[0].t * 100, b = Math.max(0, Math.min(p.best, p.t)) / P[0].t * 100;
+    return `<div class="row"><span>${p.pl}. ${esc(p.who)}</span><div class="trk"><i style="left:0;width:${w - b}%;background:var(--co)"></i><i style="left:${w - b}%;width:${b}%;background:var(--co);opacity:.35"></i></div><span>${f1(p.t)}</span></div>`;
+  }).join('');
+  const t10 = P.slice(0, 10);
+  $('stabmore').innerHTML = li([
+    'Новых данных здесь нет: прогоны ноутбуков есть только за 14 дней финала. Каждый повтор — 14 дней, выбранных из тех же 14 с возвращением: один день может попасть дважды, другой ни разу. Набор дней общий для всех участников, ничьи разбиваются как в официальной таблице.',
+    `«В плюсе почти при любом наборе дней» — 90% интервал итога целиком выше нуля: ${sure.map(p => esc(p.who)).join(', ')}.`,
+    `У мест ${half.map(p => p.pl).join(', ')} одна лучшая покупка дала половину итога или больше.`,
+    `Вероятность остаться в топ-10: ${t10.map(p => `${esc(p.who)} — ${pct(p.top10)}`).join(', ')}.`,
+    `Сравнение со случайным выбором: для каждого решения брали случайные токены в том же количестве, в те же дни и с теми же tp (2000 повторов). ${o.beats_random_p05} решений выбирали лучше случайного (p &lt; 0.05), но ${o.beats_random_p05_but_lost} из них всё равно в минусе: рынок в целом отрицательный.`,
+  ]);
+
+  // market
+  const b = D.base, b4 = b.buy_all.find(x => x.tp === 4);
+  $('mkt').textContent = `Если покупать каждый токен с tp 4, финал убыточен в каждый из 14 дней: до 4x доходят лишь ${pct(b4.hit)} токенов. А если бы tp для каждого токена выбирался задним числом наилучшим образом, финал дал бы ${f0(b.oracle_total)}. Первое место взяло ${f1(o.top_total)}.`;
+  kf('kf-mkt', [[f0(b4.t), 'купить всё с tp 4', 'dn'], [f0(b.oracle_total), 'лучший tp задним числом', 'up'], [f1(o.top_total), 'взяло первое место', 'main']]);
+  const mx = Math.max(...D.days.map(d => Math.max(-d.all4, d.or)));
+  $('days').innerHTML = D.days.map(d => `<div class="row"><span>${esc(d.d)} · ${d.n} ток.</span><div style="display:grid;grid-template-columns:1fr 1fr;gap:2px"><div class="trk"><i style="right:0;width:${-d.all4 / mx * 100}%;background:var(--dn)"></i></div><div class="trk"><i style="left:0;width:${d.or / mx * 100}%;background:var(--up)"></i></div></div><span>${pct(d.pos)}</span></div>`).join('');
+  $('mktmore').innerHTML = li([
+    `«Купить всё» с другими tp: ${b.buy_all.filter(x => [3, 5, 10].includes(x.tp)).map(x => `tp ${x.tp} — ${f1(x.t)}`).join(', ')}.`,
+    `Потолок при tp 4: только токены, дошедшие до 4x, — ${f1(b.oracle_tp4_hits)}; плюс те, что до 4x не дошли, но закрылись в плюсе, — ${f1(b.oracle_tp4)}. Первое место — около 3% от этого потолка.`,
+  ]);
+
+  // styles
+  const tps = ['tp ≤ 4', '4 < tp ≤ 10', 'tp > 10'], acts = ['< 1%', '1–5%', '≥ 5%'];
+  let g = `<div class="h">медианный tp</div>` + acts.map(a => `<div class="h">покупает ${esc(a)} токенов</div>`).join('');
+  for (const t of tps) {
+    g += `<div class="h">${esc(t)}</div>`;
+    for (const a of acts) {
+      const c = D.grid.find(x => x.tp === t && x.act === a);
+      g += c ? `<div><b class="${sg(c.med)}">${f1(c.med)}</b>${c.n} реш. · ${pct(c.pos)} в плюсе<br>в топ-30: ${c.top30}</div>` : `<div class="note">нет решений</div>`;
+    }
+  }
+  $('grid').innerHTML = g;
+  const sc = $('scat'), act = P.filter(p => p.buys > 0 && p.mtp);
+  const drawScat = () => {
+    const W = sc.clientWidth, H = 360, l = 36, r = 10, t = 10, bt = 34;
+    const x = v => l + (Math.log10(Math.max(v, 3e-4)) + 3.6) / 3 * (W - l - r);
+    const y = v => t + (1 - (Math.log10(v) - Math.log10(2.5)) / (2 - Math.log10(2.5))) * (H - t - bt);
+    let s = '';
+    for (const v of [3, 4, 5, 10, 20, 50, 100]) s += `<line x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="0" y="${y(v) + 4}">${v}</text>`;
+    for (const v of [0.001, 0.01, 0.1]) s += `<line y1="${t}" y2="${H - bt}" x1="${x(v)}" x2="${x(v)}" stroke="var(--line)"/><text x="${x(v)}" y="${H - bt + 16}" text-anchor="middle">${v * 100}%</text>`;
+    s += `<text x="${W - r}" y="${H - 2}" text-anchor="end">доля купленных токенов →</text><text x="${l + 4}" y="${t + 12}">медианный tp ↑</text>`;
+    for (const p of [...act].sort((a, b) => Math.abs(b.t) - Math.abs(a.t))) {
+      const col = p.t > 0 ? 'var(--up)' : p.t < 0 ? 'var(--dn)' : 'var(--mute)';
+      s += `<circle cx="${x(p.rate)}" cy="${y(Math.min(p.mtp, 100))}" r="${2 + Math.sqrt(Math.abs(p.t)) * .9}" fill="${col}" fill-opacity=".45" stroke="${col}"><title>${esc(p.pl + '. ' + p.who + ' ' + f1(p.t))}</title></circle>`;
+    }
+    for (const p of act.filter(p => p.pl <= 3)) s += `<text x="${x(p.rate) + 9}" y="${y(Math.min(p.mtp, 100)) - 6}" style="fill:var(--ink)">${p.pl}. ${esc(p.who)}</text>`;
+    sc.innerHTML = s;
+  };
+
+  // crowd
+  const C = D.crowd, zero = C.big.filter(x => x.nb === 0).length, b20 = C.buckets.find(x => x.b.startsWith('20'));
+  $('crowdtxt').textContent = `Для каждого токена посчитали, сколько участников его купили. Токены, которые купили единицы или никто, в среднем убыточны, а те, что купили 20–99 участников, — в плюсе. При этом самые сильные росты почти никто не угадал.`;
+  kf('kf-crowd', [[f2(b20.m), 'средний результат токена, который купили 20–49 участников', 'main'], [`${zero} из ${C.big.length}`, 'самых сильных ростов не купил никто']]);
+  const cm = Math.max(...C.buckets.map(x => Math.abs(x.m)));
+  $('buckets').innerHTML = C.buckets.map(x => `<div class="row"><span>${esc(x.b.replace(/^(\d+)–\1$/, '$1'))} · ${nf(x.n)} ток.</span><div style="display:grid;grid-template-columns:1fr 1fr;gap:2px"><div class="trk">${x.m < 0 ? `<i style="right:0;width:${-x.m / cm * 100}%;background:var(--dn)"></i>` : ''}</div><div class="trk">${x.m > 0 ? `<i style="left:0;width:${x.m / cm * 100}%;background:var(--up)"></i>` : ''}</div></div><span class="${sg(x.m)}">${f2(x.m)}</span></div>`).join('');
+  const v20 = C.vote.find(v => v.k === 20);
+  $('crowdmore').innerHTML = li([
+    `Ранговая корреляция числа покупателей с максимальным ростом токена — ${String(C.rho).replace('.', ',')}: участники в целом выбирали чуть лучше случайного.`,
+    `Если покупать с tp 4 каждый токен, который купили хотя бы 20 участников (${v20 ? v20.n : '—'} токенов), итог финала — ${v20 ? f1(v20.t) : '—'}. С порогами в 1, 3, 5 и 10 покупателей такое «голосование» убыточно.`,
+    'При tp 5 картина та же: токены, которые купили 20–49 и 50–99 участников, дают +0.21 и +0.17. При tp 3 группа 20–49 выходит в ноль, а 50–99 остаётся в плюсе (+0.20).',
+  ]);
+
+  // traits
+  const st = D.traits.find(t => t.k === 'static_low'), sig = D.traits.filter(t => t.q < .05).length;
+  $('trttxt').textContent = `Для каждого признака сравнили итоги решений, у которых он есть, с остальными. После поправки на множественные сравнения ни одна разница не значима. Ближе всего — один низкий tp (не выше 4) на все покупки: такие решения в плюсе в ${pct(st.pos)} случаев против ${pct(st.poso)} у остальных.`;
+  kf('kf-trt', [[`${sig} из ${D.traits.length}`, 'признаков со значимой разницей'], [st.ps.toFixed(2), 'лучшая вероятность превосходства (0.5 — нет разницы)', 'main']]);
+  $('trt').tBodies[0].innerHTML = D.traits.map(t => {
+    const d = (t.ps - .5) / .25 * 50;
+    return `<tr><td>${esc(t.ru)}</td><td class="n">${t.n}</td><td class="n"><span class="${sg(t.mw)}">${f1(t.mw)}</span> / <span class="${sg(t.mo)}">${f1(t.mo)}</span></td><td><div style="display:grid;grid-template-columns:minmax(0,1fr) 2.6em;gap:8px;align-items:center"><div class="trk"><em style="left:50%;width:1px;background:var(--mute)"></em><i style="${d >= 0 ? `left:50%;width:${Math.min(d, 50)}%` : `right:50%;width:${Math.min(-d, 50)}%`};background:${d >= 0 ? 'var(--up)' : 'var(--dn)'}"></i></div><span class="note">${t.ps.toFixed(2)}</span></div></td><td class="n">${t.q.toFixed(2)}</td></tr>`;
+  }).join('');
+  $('trtmore').innerHTML = li([
+    `Выборка — ${D.cor_n} участников, которые хоть что-то купили в финале.`,
+    'Вероятность превосходства — шанс, что случайно взятое решение с признаком обошло случайно взятое решение без него.',
+    'p-value — перестановочный тест Уэлча (20 000 перестановок), устойчивый к тяжёлым хвостам итогов. q — p-value после поправки Бенджамини — Хохберга на все сравнения сразу. Значимым считалось бы q &lt; 0.05.',
+    'Признаки взяты из поведения в декабре, из кода (библиотеки, размер, пояснения) и из метаданных версии. Признаки из разбора кода нейронкой (тип цели, семейства фич, валидация) добавим, когда будут разобраны все ноутбуки.',
+  ]);
+
+  // code
+  const own = D.gen.by_parent.find(x => x.p.startsWith('(')), big = D.gen.clusters[0], bt = big.map(m => m.t);
+  $('codetxt').textContent = `Мы сравнили код каждого ноутбука с девятью публичными. У ${own.n} из ${o.notebooks} решений совпадение меньше 35%. А решения с почти одинаковым кодом закончили очень по-разному: итог решают параметры и небольшие правки.`;
+  kf('kf-code', [[String(own.n), 'решений своим кодом', 'main'], [`${f1(Math.min(...bt))}…${f1(Math.max(...bt))}`, `итоги в группе из ${big.length} решений с почти одинаковым кодом`]]);
+  $('par').tBodies[0].innerHTML = D.gen.by_parent.map(x => `<tr><td>${x.p.startsWith('(') ? 'Меньше 35% совпадения ни с одним' : esc(x.ru)}</td><td class="n">${x.n}</td><td class="n ${sg(x.med)}">${f1(x.med)}</td><td class="n">${pct(x.pos)}</td><td class="n">${x.best}</td></tr>`).join('');
+  const cl = D.gen.clusters.filter(c => c.length >= 5), lo = -30, hi = 20, X = v => (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * 100;
+  $('clus').innerHTML = `<div class="rows"><div class="row w"><span></span><div class="axis">${[-30, -20, -10, 0, 10, 20].map(v => `<span style="left:${X(v)}%">${v > 0 ? '+' + v : v < 0 ? '−' + -v : 0}</span>`).join('')}</div><span></span></div>` + cl.map(c => {
+    const ts = c.map(m => m.t), mn = Math.min(...ts), mx2 = Math.max(...ts);
+    return `<div class="row w"><span>${c.length} решений</span><div class="trk"><em style="left:${X(0)}%;width:1px;background:var(--mute)"></em>${c.map(m => `<i title="${esc(m.who + ' ' + f1(m.t))}" style="left:calc(${X(m.t)}% - 4px);width:8px;height:8px;top:4px;border-radius:50%;background:${m.t > 0 ? 'var(--up)' : 'var(--dn)'};opacity:.75"></i>`).join('')}</div><span>${f1(mn)}…${f1(mx2)}</span></div>`;
+  }).join('') + '</div>';
+
+  // feature lab
+  const LB = D.lab;
+  if (LB) {
+    const PP = ['A', 'B', 'C'], mean = o => PP.reduce((a, p) => a + o[p], 0) / PP.length;
+    const allA = mean(LB.all), F = LB.fams.map(f => ({ ...f, om: mean(f.only), dm: mean(Object.fromEntries(PP.map(p => [p, f.minus[p].d]))) }));
+    const wh = F.find(f => f.f === 'wallet_history'), ef = F.find(f => f.f === 'amm_early_flow');
+    const rest = F.filter(f => f !== wh), worstRest = Math.min(...rest.map(f => f.dm));
+    const topW = LB.top.slice(0, 10).filter(t => t.f === 'wallet_history').length;
+    const f3 = x => x.toFixed(3), d3 = x => { const r = Math.round(x * 1000) / 1000; return (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r).toFixed(3); };
+    $('labtxt').textContent = `Мы сами измерили, сколько сигнала несёт каждое семейство фич. Модель LightGBM каждый день переобучается на 30 предыдущих днях и предсказывает, вырастет ли токен в 4 раза. Фичи — ${LB.n_all} штук из кода одного из решений топ-20, сведённые в ${F.length} семейств. Если убрать историю кошельков, модель заметно слабеет; если убрать любое другое семейство, почти ничего не меняется. А одна история кошельков работает почти как все фичи вместе.`;
+    $('labwhat').textContent = 'История кошельков — это прошлые успехи покупателей. Для кошельков, купивших токен на AMM в первую минуту, считается, как часто их токены за последние 21 день вырастали в 3 и 5 раз.';
+    kf('kf-lab', [[d3(wh.dm), `AUC без истории кошельков; без любого другого семейства — не больше ${d3(worstRest)}`, 'main'],
+      [f3(wh.om), `AUC одной истории кошельков (${wh.k} фич) против ${f3(allA)} у всех ${LB.n_all}`], [`${topW} из 10`, 'самых сильных отдельных фич — из истории кошельков']]);
+    const lo = .48, hi = .7, X = v => (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * 100, x50 = X(.5);
+    $('labonly').innerHTML = `<div class="row lab"><span></span><div class="axis">${[.5, .55, .6, .65, .7].map(v => `<span style="left:${X(v)}%">${v.toFixed(2)}</span>`).join('')}</div><span></span></div>` +
+      [...F].sort((a, b) => b.om - a.om).map(f => `<div class="row lab${f === wh ? ' hl' : ''}"><span>${esc(f.ru)}&nbsp;<span class="note" style="white-space:nowrap">· ${f.k}</span></span><div class="trk"><i style="left:${x50}%;width:${Math.max(X(f.om) - x50, 0)}%;background:${f === wh ? 'var(--co)' : '#aab3c8'}"></i>${PP.map(p => `<i class="pt" style="left:${X(f.only[p])}%;top:5px;background:var(--ink);opacity:.55"></i>`).join('')}<i class="ref" style="left:${X(allA)}%"></i></div><span>${f3(f.om)}</span></div>`).join('');
+    const dlo = -.035, dhi = .01, Y = v => (Math.max(dlo, Math.min(dhi, v)) - dlo) / (dhi - dlo) * 100;
+    $('labminus').innerHTML = `<div class="row lab"><span></span><div class="axis">${[-.03, -.02, -.01, 0, .01].map(v => `<span style="left:${Y(v)}%">${v === 0 ? '0' : d3(v).replace(/0+$/, '').replace(/\.$/, '')}</span>`).join('')}</div><span></span></div>` +
+      [...F].sort((a, b) => a.dm - b.dm).map(f => `<div class="row lab${f === wh ? ' hl' : ''}"><span>${esc(f.ru)}</span><div class="trk"><i class="ref" style="left:${Y(0)}%;border-left-style:solid;opacity:.4"></i>${PP.map((p, k) => { const m = f.minus[p], sure = m.hi < 0; return `<i class="ci" style="left:${Y(m.lo)}%;width:${Math.max(Y(m.hi) - Y(m.lo), .6)}%;top:${3 + k * 5}px;background:${sure ? 'var(--co)' : '#aab3c8'}"></i>`; }).join('')}</div><span class="${f.dm < -.01 ? 'dn' : ''}">${d3(f.dm)}</span></div>`).join('');
+    const pn = LB.pnl, th = LB.thresholds.map(t => t.toFixed(2)), thk = LB.thresholds.map(String), per = LB.periods;
+    const pline = v => PP.map(p => `${p}: ${thk.map(t => f1(pn[v][p][t][0])).join(' / ')}`).join('; ');
+    const dd = ab => ab.map(d => d.slice(8, 10) + '.' + d.slice(5, 7)).join('–'), dm = p => wh.minus[p], fmtP = p => `${d3(dm(p).d)} [${d3(dm(p).lo)}; ${d3(dm(p).hi)}]`;
+    $('labmore').innerHTML = li([
+      `Данные — все токены соревнования с 21 августа по 14 декабря. Цель — вырастет ли токен в 4 раза (max_x ≥ 4). Модель переобучается каждый день на ${LB.window} предыдущих днях с параметрами LightGBM того же решения; ${LB.seeds.length} сида, предсказания усреднены.`,
+      'Варианты: все фичи; все без одного семейства; только одно семейство. Фичи взяты из решения rampampam (16-е место) — это решение автора разбора, поэтому его код признаков был готов к запуску на всех днях соревнования. В финале оно одно из 9 решений, которые остаются в плюсе почти при любом наборе дней. Замер показывает, где сигнал в данных, а не как хорошо его достали другие участники.',
+      `Выводы — по периодам A (${dd(per.A)}), B (${dd(per.B)}) и C (${dd(per.C)}). Без истории кошельков AUC падает так: A ${fmtP('A')}, B ${fmtP('B')}, C ${fmtP('C')}. В конце ноября и в декабре падение меньше (${d3(dm('E').d)} и ${d3(dm('D').d)}), и интервал уже задевает ноль. Декабрь был виден, пока строился замер, поэтому выводы по нему не делаем.`,
+      `Интервалы — бутстреп по дням: ${LB.reps} раз дни периода выбираются с возвращением, и разница AUC считается для обеих моделей на одних и тех же днях.`,
+      'Модель обучена угадывать рост в 4 раза, но вывод не зависит от этого порога: если оценивать те же предсказания по росту в 3, 5 или 10 раз, без истории кошельков AUC тоже падает в каждом периоде A–C — на 0.008–0.035.',
+      'Утечки исходов в истории кошельков нет: для дня d учитываются только токены, мигрировавшие не позже чем за 2 часа до начала дня, то есть уже с известным исходом. Это проверено по коду.',
+      `Прибыль при покупке с tp 4 и пороге ${th.join(' / ')}: все фичи — ${pline('ALL')}; без истории кошельков — ${pline('-wallet_history')}. В A и C без неё хуже при всех трёх порогах, в B — нет. Поэтому вывод — о качестве ранжирования токенов, а не о готовой прибыли: на 14 днях прибыль сильно шумит.`,
+      `Самые сильные отдельные фичи (AUC в среднем за A–C): ${LB.top.slice(0, 6).map(t => `<code>${esc(t.c)}</code> ${f3(t.auc)}`).join(', ')}. Значение ниже 0.5 означает обратную связь.`,
+    ]);
+  }
+
+  // features used by participants
+  const fams = D.fams.filter(f => f.f !== 'other'), N = D.covered, common = fams.filter(f => f.n >= .85 * N);
+  $('famtxt').textContent = `Фичи из ${N} разобранных решений, начиная с топа, сведены в ${fams.length} семейств. ${common.length} из них встречаются почти в каждом решении, в том числе история кошельков: решения различаются не набором данных, а деталями расчёта. Нажмите на семейство, чтобы увидеть, как его считали разные участники.`;
+  const top = [...fams].sort((a, b) => b.n - a.n)[0];
+  kf('kf-fam', [[`${common.length} из ${fams.length}`, 'семейств есть в 85% решений и чаще', 'main'], [`${top.n} из ${N}`, `решений используют семейство «${top.ru.toLowerCase()}»`]]);
+  $('fams').innerHTML = fams.map(f => `<details class="fam"><summary><span>${esc(f.ru)}</span><span class="trk"><i style="left:0;width:${f.n / N * 100}%;background:var(--co)"></i></span><span class="note" style="text-align:right">${f.n} из ${N}</span></summary>${f.ex.map(e => `<p class="ex"><b>${e.pl}. ${esc(e.who)}</b> — ${esc(e.d)} <span class="note">${e.names.map(esc).join(', ')}</span></p>`).join('')}</details>`).join('');
+
+  // method
+  const q = D.quotes, qall = Object.values(q).reduce((a, b) => a + b, 0), found = q.ok + (q.decoded || 0) + (q.moved || 0);
+  $('steps').innerHTML = [
+    ['Итоги пересчитаны заново', `Для каждой пары «участник × день» (${nf(o.day_results)}) результат пересчитан из submission.csv и исходов токенов и сверен с официальной таблицей; совпали все. ${o.failed_day_results} прогонов упали, за такие дни в официальной таблице стоит 0.`],
+    ['Код разобран языковыми моделями', `Ноутбуки читали Claude, Codex и Gemini. Codex и Gemini разбирали код по одной инструкции и возвращали ответ в строгом формате, Claude сверял их разбор с кодом. Разобрано ${D.covered} решений; ещё 9 — точные копии, им достаётся разбор оригинала.`],
+    ['У каждого утверждения есть цитата', `Скрипт ищет каждую цитату в коде ноутбука. Из ${nf(qall)} цитат найдено ${nf(found)}, не найдено ${q.missing}; ещё ${qall - found - q.missing} отброшены как комментарии, импорты или слишком короткие. Утверждение без найденной цитаты удаляется.`],
+    ['Цитата должна подтверждать утверждение', `В цитате для фичи должно быть её имя, в цитате для модели — её создание или обучение. Импорты и комментарии не считаются. Если модель процитировала параметры, а не вызов, скрипт сам ищет строку, где эта модель создаётся или обучается (${D.auto_models} случаев).`],
+    ['Заявленное сверено с поведением', 'tp, описанный в коде, сверен с тем, что решение реально покупало в декабре. Расхождения отмечены на карточках.'],
+    ['Выборочная сверка смысла', D.spot_checks.text],
+    ['Независимое ревью', 'Расчёты и проверку цитат перепроверил Codex, запуская код. Найденные ошибки исправлены.'],
+    ['Гипотезы о нарушениях не публикуются', 'Модели находили возможные нарушения: заглядывание в будущее и правило «один токен — одно решение». Это гипотезы; они проверяются вручную и сюда попадут после проверки.'],
+  ].map(([h, t]) => `<li><div><b>${esc(h)}</b>${t}</div></li>`).join('');
+
+  const ro = new ResizeObserver(() => { drawSky(); drawScat(); });
+  ro.observe(document.body);
+}
+
+function card(c) {
+  const ev = e => (e || []).map(x => `<pre>${esc(x.q)}</pre>`).join('');
+  const fams = [...new Set(c.feats.map(f => f.f))];
+  const link = c.dir ? `<a href="${esc(REPO + c.dir + '/notebook.ipynb')}">ноутбук</a>` : '';
+  return `<article class="card"><header><b>${c.pl}. ${esc(c.who)}</b><span class="${sg(c.t)}">${f1(c.t)}</span>${link}${c.copy ? `<span class="note">код совпадает с ${esc(c.copy)}</span>` : ''}</header>
+<p style="margin:10px 0 0">${esc(c.sum)}</p>
+<dl>${c.target ? `<dt>Цель</dt><dd>${esc(c.target.d)}</dd>` : ''}${c.models.length ? `<dt>Модели</dt><dd>${c.models.map(m => `<b>${esc(m.f)}</b>: ${esc(m.d)}`).join('<br>')}</dd>` : ''}${c.rule ? `<dt>Правило tp</dt><dd>${esc(c.rule.d)}${c.rule.tps && c.rule.tps.length ? ` <span class="note">tp: ${c.rule.tps.map(esc).join(', ')}</span>` : ''}</dd>` : ''}${c.val ? `<dt>Валидация</dt><dd>${esc(c.val.d)}</dd>` : ''}${fams.length ? `<dt>Фичи</dt><dd><div class="chips">${fams.map(f => `<span>${esc(FAM[f] || f)}</span>`).join('')}</div></dd>` : ''}</dl>
+${c.flags.map(f => `<div class="flag">Расхождение с поведением: ${esc(f)}</div>`).join('')}
+<details><summary>Фичи (${c.feats.length}), идеи и цитаты из кода</summary>
+${c.rule ? `<h3>Правило tp</h3>${ev(c.rule.e)}` : ''}${c.target ? `<h3>Цель</h3>${ev(c.target.e)}` : ''}
+<h3>Фичи</h3>${c.feats.map(f => `<p class="ex"><b>${esc(FAM[f.f] || f.f)}</b> · ${esc(f.n.join(', '))}${f.w ? ` <span class="note">(${esc(f.w)})</span>` : ''}<br>${esc(f.d)}</p>${ev(f.e)}`).join('')}
+${c.ideas.length ? `<h3>Необычные идеи</h3>${c.ideas.map(i => `<p class="ex">${esc(i.d)}</p>${ev(i.e.slice(0, 1))}`).join('')}` : ''}
+</details></article>`;
+}
+function list() {
+  const q = $('q').value.trim().toLowerCase();
+  const hit = q ? cards.filter(c => JSON.stringify([c.who, c.sum, c.models, c.feats.map(f => [f.f, f.n, f.d])]).toLowerCase().includes(q)) : cards;
+  $('cardlist').innerHTML = hit.slice(0, shown).map(card).join('') || '<p class="note">Ничего не нашлось.</p>';
+  $('more').hidden = hit.length <= shown;
+}
+$('q').addEventListener('input', () => { shown = $('q').value.trim() ? 20 : 3; list(); });
+$('more').addEventListener('click', () => { shown += 20; list(); });
+
+fetch('data.json').then(r => r.json()).then(D => {
+  FAM = D.fam_ru;
+  draw(D);
+  $('cardtxt').textContent = `Разобрано ${D.covered} решений из ${D.ov.notebooks}, начиная с топа; остальные добавляются. В карточке — описание, цель модели, правило выбора tp и фичи. Каждое утверждение подтверждено цитатой из кода, цитаты открываются под карточкой.`;
+  return fetch('cards.json');
+}).then(r => r.json()).then(C => { cards = C; list(); })
+  .catch(e => { document.querySelector('#top .lede').insertAdjacentHTML('afterend', `<p class="flag">Не удалось загрузить данные: ${esc(e.message)}</p>`); });
+}
+</script>
+</body>
+</html>
