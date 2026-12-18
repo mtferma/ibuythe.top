@@ -79,6 +79,8 @@ svg text{font:12px Inter,sans-serif;fill:var(--mute)}
 .grid3>div{background:var(--bg);padding:10px}
 .grid3 b{font:600 24px "Space Grotesk",sans-serif;display:block}
 .grid3 .h{background:var(--zone);font-weight:600}
+.grid3.g4{grid-template-columns:4.2em repeat(4,minmax(0,1fr));min-width:430px}
+.grid3.g4 b{font-size:20px}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
 th{font-weight:600;color:var(--mute);font-size:13px}
@@ -127,7 +129,7 @@ footer p{font-size:15px;color:var(--mute)}
 </head>
 <body>
 <div class="top dark">
-<nav class="scroll" aria-label="Sections"><b>Pump or Dump · final</b><a href="#rules">Rules</a><a href="#stab">Luck</a><a href="#market">Market</a><a href="#styles">Strategies</a><a href="#crowd">Crowd</a><a href="#traits">Traits</a><a href="#code">Code</a><a href="#features">Features</a><a href="#cards">Solutions</a><a href="#method">Checks</a><a href="../" lang="ru" hreflang="ru" class="lang">RU</a></nav>
+<nav class="scroll" aria-label="Sections"><b>Pump or Dump · final</b><a href="#rules">Rules</a><a href="#stab">Luck</a><a href="#market">Market</a><a href="#random">Chance</a><a href="#styles">Strategies</a><a href="#crowd">Crowd</a><a href="#traits">Traits</a><a href="#code">Code</a><a href="#features">Features</a><a href="#cards">Solutions</a><a href="#method">Checks</a><a href="../" lang="ru" hreflang="ru" class="lang">RU</a></nav>
 <section class="band" id="top" style="padding-top:clamp(24px,3.5vw,40px);padding-bottom:clamp(24px,3vw,40px)"><div class="in">
 <div class="hero">
 <div>
@@ -187,7 +189,21 @@ footer p{font-size:15px;color:var(--mute)}
 </div>
 </div></section>
 
-<section class="band" id="styles"><div class="in">
+<section class="band" id="random"><div class="in sec">
+<div>
+<h2>Participants pick tokens better than chance</h2>
+<p id="rndtxt"></p>
+<div class="kf" id="kf-rnd"></div>
+<details class="more"><summary>How it was computed</summary><div id="rndmore"></div></details>
+</div>
+<div class="side">
+<h3>A random bot over 14 days</h3>
+<div class="scroll"><div class="grid3 g4" id="bots"></div></div>
+<p class="note">The bot buys each token of the final with a set probability and always with the same tp. Each cell shows the median result and the share of bots that finished the final in profit.</p>
+</div>
+</div></section>
+
+<section class="band zone" id="styles"><div class="in">
 <div class="sec">
 <div>
 <h2>Strategy type barely affects the result</h2>
@@ -200,7 +216,7 @@ footer p{font-size:15px;color:var(--mute)}
 <p class="note">Each dot is a participant. Horizontal: share of tokens bought; vertical: median tp; both axes are logarithmic. Green: result in profit, red: in loss; size: magnitude of the result.</p>
 </div></section>
 
-<section class="band zone" id="crowd"><div class="in sec">
+<section class="band" id="crowd"><div class="in sec">
 <div>
 <h2>Only tokens bought by 20–99 participants are profitable</h2>
 <p id="crowdtxt"></p>
@@ -214,7 +230,7 @@ footer p{font-size:15px;color:var(--mute)}
 </div>
 </div></section>
 
-<section class="band" id="traits"><div class="in">
+<section class="band zone" id="traits"><div class="in">
 <div class="sec">
 <div>
 <h2>No clear trait of a successful solution</h2>
@@ -226,7 +242,7 @@ footer p{font-size:15px;color:var(--mute)}
 <details class="more"><summary>How it was computed</summary><div id="trtmore"></div></details>
 </div></section>
 
-<section class="band zone" id="code"><div class="in">
+<section class="band" id="code"><div class="in">
 <div class="sec">
 <div>
 <h2>Three quarters of solutions are written in their own code</h2>
@@ -244,7 +260,7 @@ footer p{font-size:15px;color:var(--mute)}
 <details class="more"><summary>How it was computed</summary><p>The code of each notebook is split into sequences of 8 tokens. The overlap is the share of these sequences that occur in one of the nine public notebooks. A solution is assigned to a public notebook if the overlap is at least 35%. Groups are solutions that share more than half of their code with each other (Jaccard ≥ 0.5). Shared code does not mean copying: many started from the organizers’ examples and then changed them a lot.</p></details>
 </div></section>
 
-<section class="band" id="features"><div class="in">
+<section class="band zone" id="features"><div class="in">
 <div class="sec">
 <div>
 <h2>Almost all the signal is in wallet history</h2>
@@ -271,7 +287,7 @@ footer p{font-size:15px;color:var(--mute)}
 <div id="fams" style="margin-top:12px"></div>
 </div></section>
 
-<section class="band zone" id="cards"><div class="in">
+<section class="band" id="cards"><div class="in">
 <h2>Solutions analysed from their code</h2>
 <p id="cardtxt"></p>
 <label for="q" class="note" style="display:block;margin-bottom:6px">Search by participant, model or feature</label>
@@ -280,7 +296,7 @@ footer p{font-size:15px;color:var(--mute)}
 <p><button id="more" type="button">Show more</button></p>
 </div></section>
 
-<section class="band" id="method"><div class="in">
+<section class="band zone" id="method"><div class="in">
 <h2>How it was checked</h2>
 <p>The numbers were recomputed from scratch and matched against the official leaderboard. The code was analysed by language models, and a script checked each of their claims against the notebook’s code.</p>
 <ol class="steps" id="steps"></ol>
@@ -299,6 +315,8 @@ const f1 = x => x == null ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '') + Math.ab
 const f2 = x => x == null ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(2);
 const f0 = x => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.round(Math.abs(x)).toLocaleString('en-US');
 const pct = x => x == null ? '—' : Math.round(x * 100) + '%';
+const pl = (n, one, few, many) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many; };
+const pc1 = x => x == null ? '—' : x === 0 ? '0%' : x < .1 ? String(+(x * 100).toFixed(x < .001 ? 2 : 1)) + '%' : Math.round(x * 100) + '%';
 const nf = x => Number(x).toLocaleString('en-US');
 const sg = x => x > 0 ? 'up' : x < 0 ? 'dn' : '';
 const li = a => '<ul>' + a.map(x => `<li>${x}</li>`).join('') + '</ul>';
@@ -361,6 +379,31 @@ function draw(D) {
     `“Buy everything” at other tp values: ${b.buy_all.filter(x => [3, 5, 10].includes(x.tp)).map(x => `tp ${x.tp} — ${f1(x.t)}`).join(', ')}.`,
     `Ceiling at tp 4: only the tokens that reached 4x give ${f1(b.oracle_tp4_hits)}; adding those that did not reach 4x but closed in profit gives ${f1(b.oracle_tp4)}. The first place is about 3% of this ceiling.`,
   ]);
+
+  // random control
+  const RC = D.rnd;
+  if (RC) {
+    const tw = RC.twins, b1 = RC.bots.find(x => x.tp === 4 && x.q === 0.01), lot = RC.bots.find(x => x.tp === 20 && x.q === 0.005);
+    const top10lo = Math.max(...RC.bots.filter(x => x.tp <= 10).map(x => x.top10));
+    $('rndtxt').textContent = `To separate token choice from luck, each participant gets a random twin: on the same days it buys as many tokens with the same tp values, but picks the tokens at random. Twins rarely finish the final in profit: ${tw.pos_median} of ${tw.n} on average, while ${tw.real_pos} real participants did. But the market loses money overall, and a result of 0 — buying nothing — is place ${RC.skip.place} of ${RC.skip.n}.`;
+    kf('kf-rnd', [[String(tw.pos_median), `of ${tw.n} random twins in profit; real participants: ${tw.real_pos}`, 'main'],
+      [String(tw.beat_p05), 'participants picked clearly better than their twin'], [`#${RC.skip.place}`, 'place if you buy nothing']]);
+    const qs = [...new Set(RC.bots.map(x => x.q))], ts = [...new Set(RC.bots.map(x => x.tp))];
+    let gb = '<div class="h"></div>' + qs.map(q => `<div class="h">${+(q * 100).toFixed(1)}% of tokens<br><span class="note">≈ ${RC.bots.find(x => x.q === q).buys} buys</span></div>`).join('');
+    for (const t of ts) {
+      gb += `<div class="h">tp ${t}</div>`;
+      for (const q of qs) { const c = RC.bots.find(x => x.tp === t && x.q === q); gb += `<div><b class="${sg(c.med)}">${f1(c.med)}</b>in profit ${pc1(c.pos)}</div>`; }
+    }
+    $('bots').innerHTML = gb;
+    $('rndmore').innerHTML = li([
+      `Twin: on each day, as many buys as the participant made that day, on tokens drawn at random from that day’s tokens, with the same tp values in random order. 2,000 repeats; each counts how many of the ${tw.n} twins finished the final in profit: median ${tw.pos_median}, 90% interval ${tw.pos_lo}–${tw.pos_hi}.`,
+      `“Clearly better” means the participant’s result beats the twin in 95% of repeats (p &lt; 0.05). The median expected result of a twin is ${f1(tw.median_twin)}. ${tw.worse_than_mean} participants finished below their twin’s average.`,
+      `One random buy earns ${f2(RC.per_buy[4])} on average at tp 4 (${f2(RC.per_buy[3])} at tp 3, ${f2(RC.per_buy[10])} at tp 10), so a random bot’s result is almost proportional to its number of buys. The median participant made ${RC.median_buys} buys, which matches the bot buying 1% of tokens: at tp 4 its median result is ${f1(b1.med)}, place ${b1.place}.`,
+      `A random bot with tp from 3 to 10 almost never reaches the top 10: at most ${pc1(top10lo)} of bots. Only the “lottery” has a chance — tp 20 and few buys: ${pc1(lot.top10)} of bots reach the top 10.`,
+      `Top 10 against their twins: ${tw.top.map(x => `${esc(x.who)} ${f1(x.t)} vs ${f1(x.twin)} ± ${x.sd.toFixed(1)}`).join('; ')}.`,
+      `Buying nothing gives a result of 0: place ${RC.skip.place}; ${RC.skip.below} of ${RC.skip.n} participants finished below zero.`,
+    ]);
+  }
 
   // styles
   const tps = ['tp ≤ 4', '4 < tp ≤ 10', 'tp > 10'], acts = ['< 1%', '1–5%', '≥ 5%'];

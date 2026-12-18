@@ -79,6 +79,8 @@ svg text{font:12px Inter,sans-serif;fill:var(--mute)}
 .grid3>div{background:var(--bg);padding:10px}
 .grid3 b{font:600 24px "Space Grotesk",sans-serif;display:block}
 .grid3 .h{background:var(--zone);font-weight:600}
+.grid3.g4{grid-template-columns:4.2em repeat(4,minmax(0,1fr));min-width:430px}
+.grid3.g4 b{font-size:20px}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
 th{font-weight:600;color:var(--mute);font-size:13px}
@@ -127,7 +129,7 @@ footer p{font-size:15px;color:var(--mute)}
 </head>
 <body>
 <div class="top dark">
-<nav class="scroll" aria-label="Разделы"><b>Pump or Dump · финал</b><a href="#rules">Правила</a><a href="#stab">Удача</a><a href="#market">Рынок</a><a href="#styles">Стратегии</a><a href="#crowd">Выбор участников</a><a href="#traits">Признаки</a><a href="#code">Код</a><a href="#features">Фичи</a><a href="#cards">Решения</a><a href="#method">Проверка</a><a href="en/" lang="en" hreflang="en" class="lang">EN</a></nav>
+<nav class="scroll" aria-label="Разделы"><b>Pump or Dump · финал</b><a href="#rules">Правила</a><a href="#stab">Удача</a><a href="#market">Рынок</a><a href="#random">Случай</a><a href="#styles">Стратегии</a><a href="#crowd">Выбор участников</a><a href="#traits">Признаки</a><a href="#code">Код</a><a href="#features">Фичи</a><a href="#cards">Решения</a><a href="#method">Проверка</a><a href="en/" lang="en" hreflang="en" class="lang">EN</a></nav>
 <section class="band" id="top" style="padding-top:clamp(24px,3.5vw,40px);padding-bottom:clamp(24px,3vw,40px)"><div class="in">
 <div class="hero">
 <div>
@@ -187,7 +189,21 @@ footer p{font-size:15px;color:var(--mute)}
 </div>
 </div></section>
 
-<section class="band" id="styles"><div class="in">
+<section class="band" id="random"><div class="in sec">
+<div>
+<h2>Участники выбирают токены лучше случая</h2>
+<p id="rndtxt"></p>
+<div class="kf" id="kf-rnd"></div>
+<details class="more"><summary>Как считали</summary><div id="rndmore"></div></details>
+</div>
+<div class="side">
+<h3>Случайный бот за 14 дней</h3>
+<div class="scroll"><div class="grid3 g4" id="bots"></div></div>
+<p class="note">Бот покупает каждый токен финала с заданной вероятностью и всегда с одним tp. В клетке — медианный итог и доля ботов, закончивших финал в плюсе.</p>
+</div>
+</div></section>
+
+<section class="band zone" id="styles"><div class="in">
 <div class="sec">
 <div>
 <h2>Тип стратегии почти не влияет на итог</h2>
@@ -200,7 +216,7 @@ footer p{font-size:15px;color:var(--mute)}
 <p class="note">Каждая точка — участник. По горизонтали — доля купленных токенов, по вертикали — медианный tp, обе оси логарифмические. Зелёный — итог в плюсе, красный — в минусе, размер — величина итога.</p>
 </div></section>
 
-<section class="band zone" id="crowd"><div class="in sec">
+<section class="band" id="crowd"><div class="in sec">
 <div>
 <h2>В плюсе только токены, которые купили 20–99 участников</h2>
 <p id="crowdtxt"></p>
@@ -214,7 +230,7 @@ footer p{font-size:15px;color:var(--mute)}
 </div>
 </div></section>
 
-<section class="band" id="traits"><div class="in">
+<section class="band zone" id="traits"><div class="in">
 <div class="sec">
 <div>
 <h2>Явного признака успешного решения нет</h2>
@@ -226,7 +242,7 @@ footer p{font-size:15px;color:var(--mute)}
 <details class="more"><summary>Как считали</summary><div id="trtmore"></div></details>
 </div></section>
 
-<section class="band zone" id="code"><div class="in">
+<section class="band" id="code"><div class="in">
 <div class="sec">
 <div>
 <h2>Три четверти решений написаны своим кодом</h2>
@@ -244,7 +260,7 @@ footer p{font-size:15px;color:var(--mute)}
 <details class="more"><summary>Как считали</summary><p>Код каждого ноутбука разбит на последовательности по 8 токенов. Доля совпадения — какая часть этих последовательностей встречается в одном из девяти публичных ноутбуков. Решение отнесено к публичному ноутбуку, если совпадает не меньше 35%. Группы — решения, у которых между собой совпадает больше половины кода (мера Жаккара ≥ 0.5). Совпадение кода не означает копирования: многие начинали с примеров организаторов и потом сильно их меняли.</p></details>
 </div></section>
 
-<section class="band" id="features"><div class="in">
+<section class="band zone" id="features"><div class="in">
 <div class="sec">
 <div>
 <h2>Почти весь сигнал — в истории кошельков</h2>
@@ -271,7 +287,7 @@ footer p{font-size:15px;color:var(--mute)}
 <div id="fams" style="margin-top:12px"></div>
 </div></section>
 
-<section class="band zone" id="cards"><div class="in">
+<section class="band" id="cards"><div class="in">
 <h2>Решения, разобранные по коду</h2>
 <p id="cardtxt"></p>
 <label for="q" class="note" style="display:block;margin-bottom:6px">Поиск по участнику, модели или фиче</label>
@@ -280,7 +296,7 @@ footer p{font-size:15px;color:var(--mute)}
 <p><button id="more" type="button">Показать ещё</button></p>
 </div></section>
 
-<section class="band" id="method"><div class="in">
+<section class="band zone" id="method"><div class="in">
 <h2>Как проверяли</h2>
 <p>Цифры пересчитаны заново и сверены с официальной таблицей. Разбор кода сделан языковыми моделями, и каждое их утверждение проверено скриптом по коду ноутбука.</p>
 <ol class="steps" id="steps"></ol>
@@ -299,6 +315,8 @@ const f1 = x => x == null ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '') + Math.ab
 const f2 = x => x == null ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(2);
 const f0 = x => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.round(Math.abs(x)).toLocaleString('ru-RU');
 const pct = x => x == null ? '—' : Math.round(x * 100) + '%';
+const pl = (n, one, few, many) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many; };
+const pc1 = x => x == null ? '—' : x === 0 ? '0%' : x < .1 ? String(+(x * 100).toFixed(x < .001 ? 2 : 1)) + '%' : Math.round(x * 100) + '%';
 const nf = x => Number(x).toLocaleString('ru-RU');
 const sg = x => x > 0 ? 'up' : x < 0 ? 'dn' : '';
 const li = a => '<ul>' + a.map(x => `<li>${x}</li>`).join('') + '</ul>';
@@ -361,6 +379,31 @@ function draw(D) {
     `«Купить всё» с другими tp: ${b.buy_all.filter(x => [3, 5, 10].includes(x.tp)).map(x => `tp ${x.tp} — ${f1(x.t)}`).join(', ')}.`,
     `Потолок при tp 4: только токены, дошедшие до 4x, — ${f1(b.oracle_tp4_hits)}; плюс те, что до 4x не дошли, но закрылись в плюсе, — ${f1(b.oracle_tp4)}. Первое место — около 3% от этого потолка.`,
   ]);
+
+  // random control
+  const RC = D.rnd;
+  if (RC) {
+    const tw = RC.twins, b1 = RC.bots.find(x => x.tp === 4 && x.q === 0.01), lot = RC.bots.find(x => x.tp === 20 && x.q === 0.005);
+    const top10lo = Math.max(...RC.bots.filter(x => x.tp <= 10).map(x => x.top10));
+    $('rndtxt').textContent = `Чтобы отделить выбор токенов от удачи, у каждого участника есть случайный двойник: в те же дни он покупает столько же токенов с теми же tp, но сами токены берёт наугад. Двойники редко заканчивают финал в плюсе: в среднем ${tw.pos_median} из ${tw.n}, а реальных участников в плюсе ${tw.real_pos}. Но рынок убыточен, и итог 0 — если ничего не покупать — это ${RC.skip.place}-е место из ${RC.skip.n}.`;
+    kf('kf-rnd', [[String(tw.pos_median), `из ${tw.n} случайных двойников в плюсе; реальных участников — ${tw.real_pos}`, 'main'],
+      [String(tw.beat_p05), 'участников выбирали заметно лучше своего двойника'], [`${RC.skip.place}-е`, 'место, если ничего не покупать']]);
+    const qs = [...new Set(RC.bots.map(x => x.q))], ts = [...new Set(RC.bots.map(x => x.tp))];
+    let gb = '<div class="h"></div>' + qs.map(q => `<div class="h">${+(q * 100).toFixed(1)}% токенов<br><span class="note">≈ ${RC.bots.find(x => x.q === q).buys} ${pl(RC.bots.find(x => x.q === q).buys, 'покупка', 'покупки', 'покупок')}</span></div>`).join('');
+    for (const t of ts) {
+      gb += `<div class="h">tp ${t}</div>`;
+      for (const q of qs) { const c = RC.bots.find(x => x.tp === t && x.q === q); gb += `<div><b class="${sg(c.med)}">${f1(c.med)}</b>в плюсе ${pc1(c.pos)}</div>`; }
+    }
+    $('bots').innerHTML = gb;
+    $('rndmore').innerHTML = li([
+      `Двойник: в каждый день — столько же покупок, сколько у участника в этот день, на токенах, выбранных наугад из токенов этого дня, с теми же значениями tp в случайном порядке. 2000 повторов; в каждом считается, сколько из ${tw.n} двойников закончили финал в плюсе: медиана ${tw.pos_median}, 90% интервал ${tw.pos_lo}–${tw.pos_hi}.`,
+      `«Заметно лучше» — итог участника выше, чем у двойника в 95% повторов (p &lt; 0.05). Медианный ожидаемый итог двойника — ${f1(tw.median_twin)}. ${tw.worse_than_mean} участников закончили хуже, чем их двойник в среднем.`,
+      `Одна случайная покупка в среднем приносит ${f2(RC.per_buy[4])} при tp 4 (${f2(RC.per_buy[3])} при tp 3, ${f2(RC.per_buy[10])} при tp 10), поэтому итог случайного бота почти пропорционален числу покупок. Медианный участник сделал ${RC.median_buys} ${pl(RC.median_buys, 'покупку', 'покупки', 'покупок')} — это бот с 1% токенов: при tp 4 медианный итог ${f1(b1.med)}, ${b1.place}-е место.`,
+      `В топ-10 случайный бот с tp от 3 до 10 почти не попадает: не чаще ${pc1(top10lo)} ботов. Шанс есть только у «лотереи» — tp 20 и мало покупок: в топ-10 попадают ${pc1(lot.top10)} ботов.`,
+      `Топ-10 против своих двойников: ${tw.top.map(x => `${esc(x.who)} ${f1(x.t)} против ${f1(x.twin)} ± ${x.sd.toFixed(1)}`).join('; ')}.`,
+      `Ничего не покупать — итог 0: это ${RC.skip.place}-е место; в минусе закончили ${RC.skip.below} участников из ${RC.skip.n}.`,
+    ]);
+  }
 
   // styles
   const tps = ['tp ≤ 4', '4 < tp ≤ 10', 'tp > 10'], acts = ['< 1%', '1–5%', '≥ 5%'];
