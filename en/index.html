@@ -458,7 +458,8 @@ function draw(D) {
     `The sample is the ${D.cor_n} participants who bought anything in the final.`,
     'Probability of superiority is the chance that a randomly drawn solution with the trait beat a randomly drawn solution without it.',
     'p-value: a Welch permutation test (20,000 permutations), robust to the heavy tails of the results. q: the p-value after the Benjamini–Hochberg correction over all comparisons at once. q &lt; 0.05 would count as significant.',
-    'Traits come from behaviour in December, from the code (libraries, size, explanations) and from version metadata. Traits from the language-model analysis of code (target type, feature families, validation) will be added once all notebooks are analysed.',
+    'Traits come from behaviour in December, from the code (libraries, size, explanations) and from version metadata.',
+    ...(D.llm_note ? [`Traits from the language-model analysis of code (target type, feature families, validation) are not shown yet. The analysis went from the top of the table down, so which model read a solution depends on its place, and the models list features with different completeness. For example, the number of feature families in a solution is associated with its result (ρ = ${D.llm_note.rho.toFixed(2)} over ${D.llm_note.n} solutions down to place ${D.llm_note.place_max}), but comparing only cards made by the same model, the association weakens to ρ = ${D.llm_note.rho_within.toFixed(2)}. A fair comparison needs every solution analysed by one model.`] : []),
   ]);
 
   // code
