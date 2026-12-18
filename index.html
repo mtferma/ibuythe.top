@@ -50,6 +50,15 @@ a{color:var(--co)}
 .kf .main b{color:var(--co)}
 .up{color:var(--up)}.dn{color:var(--dn)}
 .kf b.up{color:var(--up)}.kf b.dn{color:var(--dn)}
+.tk{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px;max-width:none}
+.tk li{border-top:2px solid var(--ink);padding:10px 0 0;margin:0;display:flex;flex-direction:column;gap:6px}
+.tk b{font:600 clamp(26px,2.6vw,32px)/1.1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.tk b.dn{color:var(--dn)}.tk b.up{color:var(--up)}.tk b.co{color:var(--co)}
+.tk span{font-size:15px;line-height:1.45}
+.tk a{margin-top:auto;font-size:14px;color:var(--co);text-decoration:none;padding:6px 0}
+.tk a:hover{text-decoration:underline}
+@media (max-width:900px){.tk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.tk{grid-template-columns:1fr}}
 svg{display:block;width:100%;overflow:visible}
 svg text{font:12px Inter,sans-serif;fill:var(--mute)}
 .note{font-size:14px;color:var(--mute);max-width:80ch;line-height:1.5}
@@ -144,6 +153,11 @@ footer p{font-size:15px;color:var(--mute)}
 <figcaption class="note">Итог каждого участника, слева направо по местам. У первых тридцати тонкой линией показан разброс итога при другом наборе дней. Итоги ниже −40 обрезаны.</figcaption></figure>
 </div></section>
 </div>
+
+<section class="band" id="sum"><div class="in">
+<h2>Главное</h2>
+<ol class="tk" id="tk"></ol>
+</div></section>
 
 <section class="band zone" id="rules"><div class="in">
 <h2>Как считается результат</h2>
@@ -380,6 +394,23 @@ function draw(D) {
     `Потолок при tp 4: только токены, дошедшие до 4x, — ${f1(b.oracle_tp4_hits)}; плюс те, что до 4x не дошли, но закрылись в плюсе, — ${f1(b.oracle_tp4)}. Первое место — около 3% от этого потолка.`,
   ]);
 
+  // summary
+  {
+    const RC0 = D.rnd, C0 = D.crowd, LB0 = D.lab, items = [];
+    items.push([`${D.ov.ci_above_zero} из ${D.ov.notebooks}`, 'co', 'решений в плюсе почти при любом наборе дней. Остальные места сильно зависят от того, какие дни попали в финал.', '#stab', 'Удача']);
+    if (RC0) items.push([f2(RC0.per_buy[4]), 'dn', `средний итог случайной покупки при tp 4. Рынок убыточен: если ничего не покупать, это уже ${RC0.skip.place}-е место из ${RC0.skip.n}.`, '#market', 'Рынок']);
+    if (RC0) items.push([`${RC0.twins.real_pos} и ${RC0.twins.pos_median}`, 'co', 'участников в плюсе — реальных и случайных двойников с теми же покупками. Выбор токенов у участников реальный, а не случайный.', '#random', 'Случай']);
+    const b20 = C0.buckets.find(x => x.b.startsWith('20')), z0 = C0.big.filter(x => x.nb === 0).length;
+    items.push([f2(b20.m), 'up', `средний итог токена, который купили 20–49 участников. Токены, которые купили единицы, в среднем убыточны, а ${z0} из ${C0.big.length} самых сильных ростов не купил никто.`, '#crowd', 'Выбор участников']);
+    if (LB0) {
+      const PP = ['A', 'B', 'C'], w = LB0.fams.find(f => f.f === 'wallet_history'), dm = PP.reduce((a, p) => a + w.minus[p].d, 0) / PP.length;
+      items.push([(dm < 0 ? '−' : '+') + Math.abs(dm).toFixed(3), 'dn', 'AUC модели без истории кошельков. Без любого другого семейства фич модель почти не меняется: сигнал — в том, чем кончались прошлые покупки тех же кошельков.', '#features', 'Фичи']);
+    }
+    const bt0 = D.gen.clusters[0].map(m => m.t);
+    items.push([`${D.traits.filter(t => t.q < .05).length} из ${D.traits.length}`, '', `признаков решения значимо связаны с итогом. Решения с почти одинаковым кодом закончили от ${f1(Math.min(...bt0))} до ${f1(Math.max(...bt0))}.`, '#traits', 'Признаки']);
+    $('tk').innerHTML = items.map(([b, c, t, h, l]) => `<li><b class="${c}">${esc(b)}</b><span>${esc(t)}</span><a href="${h}">→ ${esc(l)}</a></li>`).join('');
+  }
+
   // random control
   const RC = D.rnd;
   if (RC) {
@@ -397,7 +428,7 @@ function draw(D) {
     $('bots').innerHTML = gb;
     $('rndmore').innerHTML = li([
       `Двойник: в каждый день — столько же покупок, сколько у участника в этот день, на токенах, выбранных наугад из токенов этого дня, с теми же значениями tp в случайном порядке. 2000 повторов; в каждом считается, сколько из ${tw.n} двойников закончили финал в плюсе: медиана ${tw.pos_median}, 90% интервал ${tw.pos_lo}–${tw.pos_hi}.`,
-      `«Заметно лучше» — итог участника выше, чем у двойника в 95% повторов (p &lt; 0.05). Медианный ожидаемый итог двойника — ${f1(tw.median_twin)}. ${tw.worse_than_mean} участников закончили хуже, чем их двойник в среднем.`,
+      `«Заметно лучше» — итог участника выше, чем у двойника в 95% повторов (p &lt; 0.05). ${tw.beat_lost != null ? `Из ${tw.beat_p05} таких участников ${tw.beat_lost} всё равно закончили в минусе: выбирать лучше случая мало, когда сам рынок убыточен. ` : ''}Медианный ожидаемый итог двойника — ${f1(tw.median_twin)}. ${tw.worse_than_mean} участников закончили хуже, чем их двойник в среднем.`,
       `Одна случайная покупка в среднем приносит ${f2(RC.per_buy[4])} при tp 4 (${f2(RC.per_buy[3])} при tp 3, ${f2(RC.per_buy[10])} при tp 10), поэтому итог случайного бота почти пропорционален числу покупок. Медианный участник сделал ${RC.median_buys} ${pl(RC.median_buys, 'покупку', 'покупки', 'покупок')} — это бот с 1% токенов: при tp 4 медианный итог ${f1(b1.med)}, ${b1.place}-е место.`,
       `В топ-10 случайный бот с tp от 3 до 10 почти не попадает: не чаще ${pc1(top10lo)} ботов. Шанс есть только у «лотереи» — tp 20 и мало покупок: в топ-10 попадают ${pc1(lot.top10)} ботов.`,
       `Топ-10 против своих двойников: ${tw.top.map(x => `${esc(x.who)} ${f1(x.t)} против ${f1(x.twin)} ± ${x.sd.toFixed(1)}`).join('; ')}.`,

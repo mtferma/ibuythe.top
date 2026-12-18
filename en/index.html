@@ -50,6 +50,15 @@ a{color:var(--co)}
 .kf .main b{color:var(--co)}
 .up{color:var(--up)}.dn{color:var(--dn)}
 .kf b.up{color:var(--up)}.kf b.dn{color:var(--dn)}
+.tk{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px;max-width:none}
+.tk li{border-top:2px solid var(--ink);padding:10px 0 0;margin:0;display:flex;flex-direction:column;gap:6px}
+.tk b{font:600 clamp(26px,2.6vw,32px)/1.1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.tk b.dn{color:var(--dn)}.tk b.up{color:var(--up)}.tk b.co{color:var(--co)}
+.tk span{font-size:15px;line-height:1.45}
+.tk a{margin-top:auto;font-size:14px;color:var(--co);text-decoration:none;padding:6px 0}
+.tk a:hover{text-decoration:underline}
+@media (max-width:900px){.tk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.tk{grid-template-columns:1fr}}
 svg{display:block;width:100%;overflow:visible}
 svg text{font:12px Inter,sans-serif;fill:var(--mute)}
 .note{font-size:14px;color:var(--mute);max-width:80ch;line-height:1.5}
@@ -144,6 +153,11 @@ footer p{font-size:15px;color:var(--mute)}
 <figcaption class="note">Each participant’s result, left to right by place. For the top thirty a thin line shows the range of the result on a different set of days. Results below −40 are clipped.</figcaption></figure>
 </div></section>
 </div>
+
+<section class="band" id="sum"><div class="in">
+<h2>Key findings</h2>
+<ol class="tk" id="tk"></ol>
+</div></section>
 
 <section class="band zone" id="rules"><div class="in">
 <h2>How the score is computed</h2>
@@ -380,6 +394,23 @@ function draw(D) {
     `Ceiling at tp 4: only the tokens that reached 4x give ${f1(b.oracle_tp4_hits)}; adding those that did not reach 4x but closed in profit gives ${f1(b.oracle_tp4)}. The first place is about 3% of this ceiling.`,
   ]);
 
+  // summary
+  {
+    const RC0 = D.rnd, C0 = D.crowd, LB0 = D.lab, items = [];
+    items.push([`${D.ov.ci_above_zero} of ${D.ov.notebooks}`, 'co', 'solutions are in profit under almost any set of days. The other places depend heavily on which days made up the final.', '#stab', 'Luck']);
+    if (RC0) items.push([f2(RC0.per_buy[4]), 'dn', `average result of a random buy at tp 4. The market loses money: buying nothing already gives place ${RC0.skip.place} of ${RC0.skip.n}.`, '#market', 'Market']);
+    if (RC0) items.push([`${RC0.twins.real_pos} vs ${RC0.twins.pos_median}`, 'co', 'participants in profit: real ones vs random twins with the same buys. Participants’ token choice is real, not chance.', '#random', 'Chance']);
+    const b20 = C0.buckets.find(x => x.b.startsWith('20')), z0 = C0.big.filter(x => x.nb === 0).length;
+    items.push([f2(b20.m), 'up', `average result of a token bought by 20–49 participants. Tokens bought by only a few lose money on average, and ${z0} of the ${C0.big.length} strongest pumps were bought by nobody.`, '#crowd', 'Crowd']);
+    if (LB0) {
+      const PP = ['A', 'B', 'C'], w = LB0.fams.find(f => f.f === 'wallet_history'), dm = PP.reduce((a, p) => a + w.minus[p].d, 0) / PP.length;
+      items.push([(dm < 0 ? '−' : '+') + Math.abs(dm).toFixed(3), 'dn', 'AUC of the model without wallet history. Without any other feature family the model barely changes: the signal is in how the same wallets’ past buys turned out.', '#features', 'Features']);
+    }
+    const bt0 = D.gen.clusters[0].map(m => m.t);
+    items.push([`${D.traits.filter(t => t.q < .05).length} of ${D.traits.length}`, '', `solution traits are significantly associated with the result. Solutions with almost identical code finished anywhere from ${f1(Math.min(...bt0))} to ${f1(Math.max(...bt0))}.`, '#traits', 'Traits']);
+    $('tk').innerHTML = items.map(([b, c, t, h, l]) => `<li><b class="${c}">${esc(b)}</b><span>${esc(t)}</span><a href="${h}">→ ${esc(l)}</a></li>`).join('');
+  }
+
   // random control
   const RC = D.rnd;
   if (RC) {
@@ -397,7 +428,7 @@ function draw(D) {
     $('bots').innerHTML = gb;
     $('rndmore').innerHTML = li([
       `Twin: on each day, as many buys as the participant made that day, on tokens drawn at random from that day’s tokens, with the same tp values in random order. 2,000 repeats; each counts how many of the ${tw.n} twins finished the final in profit: median ${tw.pos_median}, 90% interval ${tw.pos_lo}–${tw.pos_hi}.`,
-      `“Clearly better” means the participant’s result beats the twin in 95% of repeats (p &lt; 0.05). The median expected result of a twin is ${f1(tw.median_twin)}. ${tw.worse_than_mean} participants finished below their twin’s average.`,
+      `“Clearly better” means the participant’s result beats the twin in 95% of repeats (p &lt; 0.05). ${tw.beat_lost != null ? `Of these ${tw.beat_p05} participants, ${tw.beat_lost} still finished below zero: picking better than chance is not enough when the market itself loses money. ` : ''}The median expected result of a twin is ${f1(tw.median_twin)}. ${tw.worse_than_mean} participants finished below their twin’s average.`,
       `One random buy earns ${f2(RC.per_buy[4])} on average at tp 4 (${f2(RC.per_buy[3])} at tp 3, ${f2(RC.per_buy[10])} at tp 10), so a random bot’s result is almost proportional to its number of buys. The median participant made ${RC.median_buys} buys, which matches the bot buying 1% of tokens: at tp 4 its median result is ${f1(b1.med)}, place ${b1.place}.`,
       `A random bot with tp from 3 to 10 almost never reaches the top 10: at most ${pc1(top10lo)} of bots. Only the “lottery” has a chance — tp 20 and few buys: ${pc1(lot.top10)} of bots reach the top 10.`,
       `Top 10 against their twins: ${tw.top.map(x => `${esc(x.who)} ${f1(x.t)} vs ${f1(x.twin)} ± ${x.sd.toFixed(1)}`).join('; ')}.`,
